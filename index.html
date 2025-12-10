@@ -1,36 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vertora | AI-Powered Sales & Inventory Co-Pilot</title>
+    <title>Vertora — AI-powered insights & WhatsApp alerts for distributors</title>
+    <meta name="description" content="Stop expiry losses and improve collections with weekly insights delivered to WhatsApp.">
     
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <!-- Tailwind CSS -->
+    <!-- Tailwind CSS (CDN for standalone file) -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Custom Config for Brand Colors -->
+    <!-- Custom Configuration for Brand Colors -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        brand: {
-                            navy: '#0A2540',
-                            teal: '#0FAF6A',
-                            coral: '#FF6B3A',
-                            light: '#F4F7FA',
-                            dark: '#051321'
-                        }
-                    },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a', // Slate 900
+                            primary: '#2563eb', // Blue 600
+                            accent: '#10b981', // Emerald 500 (Whatsapp-ish)
+                            light: '#f8fafc', // Slate 50
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
                     }
                 }
             }
@@ -38,502 +45,381 @@
     </script>
 
     <style>
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Inter', sans-serif; }
-        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
-        
-        .gradient-hero {
-            background: linear-gradient(135deg, #0A2540 0%, #051321 100%);
+        /* Custom Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
-        
-        .card-hover:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
         }
-        
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #0A2540; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #0FAF6A; }
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Animation classes for scroll observer */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 antialiased">
+<body class="text-slate-700 bg-white">
 
-    <!-- Navigation -->
-    <nav class="bg-white/95 backdrop-blur-sm fixed w-full z-50 shadow-sm transition-all duration-300" id="navbar">
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-20 items-center">
-                <div class="flex-shrink-0 flex items-center gap-2">
-                    <div class="w-10 h-10 bg-brand-navy rounded-lg flex items-center justify-center text-white font-bold text-xl">V</div>
-                    <span class="font-heading font-bold text-2xl text-brand-navy tracking-tight">VERTORA</span>
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-bold tracking-tight text-slate-900">
+                        Vertora<span class="text-brand-primary">.</span>
+                    </a>
                 </div>
                 
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex items-center space-x-8">
-                    <a href="#features" class="text-gray-600 hover:text-brand-teal font-medium transition-colors">Features</a>
-                    <a href="#impact" class="text-gray-600 hover:text-brand-teal font-medium transition-colors">Impact</a>
-                    <a href="#pricing" class="text-gray-600 hover:text-brand-teal font-medium transition-colors">Pricing</a>
-                    <a href="#contact" class="px-5 py-2.5 bg-brand-teal text-white rounded-lg font-semibold hover:bg-green-600 transition-colors shadow-lg shadow-green-200">Book Demo</a>
+                    <a href="#problem" class="text-sm font-medium text-slate-600 hover:text-brand-primary transition">Problem</a>
+                    <a href="#features" class="text-sm font-medium text-slate-600 hover:text-brand-primary transition">Solution</a>
+                    <a href="#how-it-works" class="text-sm font-medium text-slate-600 hover:text-brand-primary transition">How it Works</a>
+                    <a href="https://forms.gle/VFsrpPcGqo5UtVXcA" target="_blank" class="px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        Download Catalog
+                    </a>
                 </div>
 
-                <!-- Mobile Menu Button -->
+                <!-- Mobile menu button -->
                 <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-navy focus:outline-none">
-                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-slate-900 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
                     </button>
                 </div>
             </div>
         </div>
         
         <!-- Mobile Menu Panel -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-xl">
             <div class="px-4 pt-2 pb-6 space-y-2">
-                <a href="#features" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-teal hover:bg-gray-50 rounded-md">Features</a>
-                <a href="#impact" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-teal hover:bg-gray-50 rounded-md">Impact</a>
-                <a href="#pricing" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-teal hover:bg-gray-50 rounded-md">Pricing</a>
-                <a href="#contact" class="block w-full text-center px-4 py-3 mt-4 bg-brand-teal text-white rounded-lg font-bold">Book Demo</a>
+                <a href="#problem" class="block px-3 py-2 text-base font-medium text-slate-600 hover:text-brand-primary hover:bg-slate-50 rounded-md">Problem</a>
+                <a href="#features" class="block px-3 py-2 text-base font-medium text-slate-600 hover:text-brand-primary hover:bg-slate-50 rounded-md">Solution</a>
+                <a href="#how-it-works" class="block px-3 py-2 text-base font-medium text-slate-600 hover:text-brand-primary hover:bg-slate-50 rounded-md">How it Works</a>
+                <a href="https://forms.gle/VFsrpPcGqo5UtVXcA" target="_blank" class="block w-full text-center mt-4 px-5 py-3 rounded-lg bg-slate-900 text-white font-medium">
+                    Download Catalog
+                </a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="gradient-hero pt-32 pb-20 lg:pt-40 lg:pb-32 text-white relative overflow-hidden">
-        <!-- Background decorative elements -->
-        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-brand-teal opacity-10 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-brand-coral opacity-10 rounded-full blur-3xl"></div>
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden hero-gradient">
+        <!-- Background Elements -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-500 blur-3xl mix-blend-screen"></div>
+            <div class="absolute top-1/2 -left-24 w-72 h-72 rounded-full bg-emerald-500 blur-3xl mix-blend-screen"></div>
+        </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="space-y-8">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-brand-teal font-medium text-sm backdrop-blur-sm">
-                        <span class="flex h-2 w-2 rounded-full bg-brand-teal"></span>
-                        30-day pilot • Low-risk
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="max-w-4xl mx-auto animate-fade-in-up">
+                <span class="inline-block py-1 px-3 rounded-full bg-slate-800 border border-slate-700 text-emerald-400 text-xs font-semibold tracking-wide uppercase mb-6">
+                    For Distributors & Wholesalers
+                </span>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
+                    Vertora — AI-powered insights & <span class="text-emerald-400">WhatsApp alerts</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+                    Stop expiry losses, improve collections, and avoid stockouts with weekly 1-page insights and real-time alerts delivered right to WhatsApp.
+                </p>
+
+                <!-- Value Bullets -->
+                <div class="flex flex-wrap justify-center gap-4 mb-10 text-slate-300 text-sm md:text-base font-medium">
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 text-emerald-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Weekly 1-page business summary
                     </div>
-                    
-                    <h1 class="text-4xl lg:text-6xl font-bold leading-tight font-heading">
-                        AI-Powered Sales & Inventory <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-green-300">Co-Pilot</span>
-                    </h1>
-                    
-                    <p class="text-xl text-gray-300 leading-relaxed max-w-xl">
-                        For Pharma Distributors. Automated weekly intelligence, real-time WhatsApp alerts, and one-page action reports that prevent expiry, recover receivables, and reduce stockouts.
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 text-emerald-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Alerts for expiry & overdue
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 text-emerald-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Automated reorder logic
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+                    <a href="https://wa.me/916203368475" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg shadow-lg hover:shadow-emerald-500/30 transition transform hover:-translate-y-1 flex items-center justify-center">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.3-5.266c0-5.42 4.409-9.83 9.824-9.83 2.613 0 5.072 1.017 6.913 2.861 1.845 1.849 2.864 4.301 2.864 6.938 0 5.419-4.411 9.83-9.828 9.83M12.054 2.55c-5.252 0-9.526 4.275-9.526 9.529 0 1.679.437 3.26 1.205 4.636L2.55 21.45l4.81-1.26c1.328.723 2.836 1.104 4.385 1.104 5.251 0 9.525-4.276 9.525-9.531 0-5.253-4.274-9.529-9.525-9.529z"/></svg>
+                        Talk on WhatsApp
+                    </a>
+                    <a href="https://forms.gle/VFsrpPcGqo5UtVXcA" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-800 border border-slate-600 text-white font-semibold hover:bg-slate-700 transition flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Download Free Catalog
+                    </a>
+                </div>
+
+                <p class="text-xs text-slate-500 font-medium">
+                    No login • No app • No price on website — pricing only inside catalog
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <h2 class="text-base font-bold text-red-500 uppercase tracking-wide mb-2">The Problem</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">The real cost of unorganized data</h3>
+            
+            <div class="max-w-3xl mx-auto mb-12">
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    Distributors lose money every month due to expired stock, delayed collections, and over-ordering. 
+                    Most decisions are still made from scattered Excel exports, which means <span class="font-semibold text-slate-900">late action and preventable loss</span>.
+                </p>
+            </div>
+
+            <div class="inline-block px-8 py-4 bg-white rounded-lg shadow-md border border-slate-200">
+                <p class="text-xl font-medium text-slate-800 flex items-center justify-center">
+                    <span class="text-2xl mr-3">✨</span> Vertora turns that chaos into clarity.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">From raw numbers to <span class="text-gradient">actionable decisions</span></h2>
+                <p class="text-lg text-slate-600">We don't just give you data; we give you the next step.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="p-8 bg-white rounded-2xl border border-slate-100 shadow-xl hover:shadow-2xl transition duration-300 reveal">
+                    <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-6 text-blue-600">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Weekly Management Snapshot</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        One clear 1-page PDF delivered weekly with top highlights, risks, and urgent actions required.
                     </p>
-                    
-                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                        <a href="https://wa.me/916203368475" class="inline-flex justify-center items-center px-8 py-4 bg-brand-teal text-white font-bold rounded-xl hover:bg-green-600 transition-all shadow-lg shadow-brand-teal/30 gap-2 text-lg group">
-                            <i data-lucide="message-circle" class="w-5 h-5"></i>
-                            Start 30-Day Pilot
-                            <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
-                        </a>
-                        <a href="#contact" class="inline-flex justify-center items-center px-8 py-4 bg-white/10 text-white font-semibold rounded-xl hover:bg-white/20 border border-white/20 transition-all backdrop-blur-sm gap-2">
-                            <i data-lucide="phone" class="w-5 h-5"></i>
-                            Call Us
-                        </a>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="p-8 bg-white rounded-2xl border border-slate-100 shadow-xl hover:shadow-2xl transition duration-300 reveal delay-100">
+                    <div class="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center mb-6 text-emerald-600">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
                     </div>
-                    
-                    <p class="text-sm text-gray-400 flex items-center gap-2">
-                        <i data-lucide="check-circle" class="w-4 h-4 text-brand-teal"></i>
-                        Integrates with Google Drive, SFTP, ERP exports. No heavy IT required.
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Real-Time WhatsApp Alerts</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Instant notifications for near-expiry items, ageing receivables, low stock, and slow-moving SKUs.
                     </p>
                 </div>
-                
-                <!-- Hero Visual/Report Mockup -->
-                <div class="relative hidden lg:block">
-                    <div class="bg-white rounded-2xl shadow-2xl p-6 transform rotate-2 hover:rotate-0 transition-transform duration-500 border border-gray-200">
-                        <!-- Mock Report Header -->
-                        <div class="flex justify-between items-center border-b pb-4 mb-4">
-                            <div class="flex items-center gap-2">
-                                <div class="w-8 h-8 bg-brand-navy rounded flex items-center justify-center text-white text-xs">V</div>
-                                <div>
-                                    <div class="font-bold text-brand-navy text-sm">WEEKLY HEALTH</div>
-                                    <div class="text-xs text-gray-500">Dec 01 - Dec 07</div>
-                                </div>
-                            </div>
-                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full font-medium">Verified</span>
-                        </div>
-                        
-                        <!-- Mock Stats Grid -->
-                        <div class="grid grid-cols-3 gap-4 mb-6">
-                            <div class="bg-blue-50 p-3 rounded-lg">
-                                <div class="text-xs text-gray-500 uppercase font-semibold">Sales (7d)</div>
-                                <div class="text-xl font-bold text-brand-navy mt-1">₹12.4L</div>
-                                <div class="text-xs text-green-600 flex items-center mt-1"><i data-lucide="trending-up" class="w-3 h-3 mr-1"></i> +8.2%</div>
-                            </div>
-                            <div class="bg-red-50 p-3 rounded-lg border border-red-100">
-                                <div class="text-xs text-gray-500 uppercase font-semibold">Overdue >30d</div>
-                                <div class="text-xl font-bold text-brand-coral mt-1">₹2.1L</div>
-                                <div class="text-xs text-red-600 font-medium mt-1">Requires Action</div>
-                            </div>
-                            <div class="bg-orange-50 p-3 rounded-lg border border-orange-100">
-                                <div class="text-xs text-gray-500 uppercase font-semibold">Expiry Risk</div>
-                                <div class="text-xl font-bold text-orange-600 mt-1">₹45k</div>
-                                <div class="text-xs text-orange-600 mt-1">< 30 days left</div>
-                            </div>
-                        </div>
-                        
-                        <!-- Mock Actions -->
-                        <div class="space-y-3">
-                            <div class="text-xs font-bold text-gray-400 uppercase tracking-wider">Top Priority Actions</div>
-                            <div class="flex items-start gap-3 p-3 bg-white border border-gray-100 rounded-lg shadow-sm">
-                                <div class="mt-1 bg-brand-teal/10 p-1 rounded">
-                                    <i data-lucide="phone-call" class="w-4 h-4 text-brand-teal"></i>
-                                </div>
-                                <div>
-                                    <div class="text-sm font-semibold text-gray-800">Call MedLife Distributors</div>
-                                    <div class="text-xs text-gray-500">Secure partial payment of ₹50k to lower receivable >30d.</div>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-3 p-3 bg-white border border-gray-100 rounded-lg shadow-sm">
-                                <div class="mt-1 bg-brand-coral/10 p-1 rounded">
-                                    <i data-lucide="alert-triangle" class="w-4 h-4 text-brand-coral"></i>
-                                </div>
-                                <div>
-                                    <div class="text-sm font-semibold text-gray-800">Clear Batch PARA500</div>
-                                    <div class="text-xs text-gray-500">Run 10% promo with top 10 retailers. Expires in 14 days.</div>
-                                </div>
-                            </div>
-                        </div>
+
+                <!-- Feature 3 -->
+                <div class="p-8 bg-white rounded-2xl border border-slate-100 shadow-xl hover:shadow-2xl transition duration-300 reveal delay-200">
+                    <div class="w-14 h-14 bg-purple-50 rounded-xl flex items-center justify-center mb-6 text-purple-600">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                     </div>
-                    
-                    <!-- Floating Badge -->
-                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl border border-gray-100 flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
-                        <div class="bg-green-100 p-2 rounded-full">
-                            <i data-lucide="whatsapp" class="w-6 h-6 text-green-600"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs text-gray-500">New Alert</div>
-                            <div class="text-sm font-bold text-brand-navy">Expiry Warning Sent</div>
-                        </div>
-                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Automated Reorder Suggestions</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Smart reorder lists logic to help you avoid stockouts for key items without over-purchasing.
+                    </p>
                 </div>
             </div>
         </div>
-    </header>
+    </section>
 
-    <!-- Features Grid -->
-    <section id="features" class="py-20 bg-white">
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-20 bg-slate-900 text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-brand-teal font-bold tracking-wide uppercase text-sm mb-3">At a glance</h2>
-                <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">Everything you need to optimize operations</h2>
-                <p class="text-gray-600 text-lg">Delivered weekly, scalable to all warehouses.</p>
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Simple onboarding. No software change.</h2>
+                <p class="text-slate-400">We integrate with your workflow, not the other way around.</p>
             </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 transition-all card-hover group">
-                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center mb-6 text-brand-teal group-hover:bg-brand-teal group-hover:text-white transition-colors">
-                        <i data-lucide="file-text" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-brand-navy mb-3">Weekly 1-page Report</h3>
-                    <p class="text-gray-600 leading-relaxed">AI summary + 3 prioritized actions delivered directly to your email & PDF every Monday morning.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-12 left-1/6 right-1/6 h-0.5 bg-slate-700 w-2/3 mx-auto z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 flex flex-col items-center text-center reveal">
+                    <div class="w-24 h-24 bg-slate-800 rounded-full border-4 border-slate-900 flex items-center justify-center text-2xl font-bold mb-6">1</div>
+                    <h3 class="text-xl font-bold mb-2">Pilot Analysis</h3>
+                    <p class="text-slate-400 text-sm">You share recent billing/stock exports → we deliver sample insights.</p>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 transition-all card-hover group">
-                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center mb-6 text-brand-coral group-hover:bg-brand-coral group-hover:text-white transition-colors">
-                        <i data-lucide="bell" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-brand-navy mb-3">Daily Critical Alerts</h3>
-                    <p class="text-gray-600 leading-relaxed">Real-time WhatsApp alerts for expiry risks, >30-day receivables, and immediate stockout risks.</p>
+                <!-- Step 2 -->
+                <div class="relative z-10 flex flex-col items-center text-center reveal delay-100">
+                    <div class="w-24 h-24 bg-slate-800 rounded-full border-4 border-slate-900 flex items-center justify-center text-2xl font-bold mb-6 text-emerald-400">2</div>
+                    <h3 class="text-xl font-bold mb-2">Automated Reporting</h3>
+                    <p class="text-slate-400 text-sm">Weekly summaries + WhatsApp alerts, without any manual data prep.</p>
                 </div>
 
-                <!-- Card 3 -->
-                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 transition-all card-hover group">
-                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center mb-6 text-brand-teal group-hover:bg-brand-teal group-hover:text-white transition-colors">
-                        <i data-lucide="shopping-cart" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-brand-navy mb-3">Automated Reorder List</h3>
-                    <p class="text-gray-600 leading-relaxed">Weekly CSV for procurement with suggested quantities & supplier details to prevent lost sales.</p>
+                <!-- Step 3 -->
+                <div class="relative z-10 flex flex-col items-center text-center reveal delay-200">
+                    <div class="w-24 h-24 bg-slate-800 rounded-full border-4 border-slate-900 flex items-center justify-center text-2xl font-bold mb-6">3</div>
+                    <h3 class="text-xl font-bold mb-2">Ongoing Improvements</h3>
+                    <p class="text-slate-400 text-sm">Monthly refinement of alerts, reorder logic, and forecasting.</p>
                 </div>
+            </div>
 
-                <!-- Card 4 -->
-                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 transition-all card-hover group">
-                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center mb-6 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                        <i data-lucide="bar-chart-2" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-brand-navy mb-3">Hosted Dashboard</h3>
-                    <p class="text-gray-600 leading-relaxed">Interactive KPIs tracking sales trends, days-cover, and receivable aging in one view.</p>
-                </div>
-
-                <!-- Card 5 -->
-                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 transition-all card-hover group">
-                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center mb-6 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
-                        <i data-lucide="trending-up" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-brand-navy mb-3">Demand Forecasting</h3>
-                    <p class="text-gray-600 leading-relaxed">7-30 day SKU demand forecasts and promo planning to optimize your inventory capital.</p>
-                </div>
-
-                <!-- Card 6 -->
-                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 transition-all card-hover group">
-                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center mb-6 text-gray-700 group-hover:bg-gray-800 group-hover:text-white transition-colors">
-                        <i data-lucide="headphones" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-brand-navy mb-3">Action Tracking</h3>
-                    <p class="text-gray-600 leading-relaxed">Action log + monthly business review calls to ensure you are hitting your growth targets.</p>
-                </div>
+            <div class="mt-16 text-center reveal">
+                <a href="https://forms.gle/VFsrpPcGqo5UtVXcA" target="_blank" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-slate-900 bg-white hover:bg-slate-100 transition">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Download Catalog to see full deliverables
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Impact/Case Study Section -->
-    <section id="impact" class="py-20 bg-brand-light relative">
+    <!-- Audience & Differentiation -->
+    <section class="py-20 bg-slate-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-6">Why this matters</h2>
-                    <p class="text-lg text-gray-600 mb-8">Real results from distributors who switched to data-driven operations.</p>
-                    
-                    <div class="space-y-6">
-                        <div class="flex gap-4">
-                            <div class="flex-shrink-0 mt-1">
-                                <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-brand-coral">
-                                    <i data-lucide="alert-octagon" class="w-5 h-5"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <h4 class="text-xl font-bold text-brand-navy">Prevent Expiry Losses</h4>
-                                <p class="text-gray-600 mt-2">Identify expiring batches early. First-month savings typically range from <span class="font-bold text-brand-navy">₹40k - ₹1.2L</span> depending on scale.</p>
-                            </div>
-                        </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Who It's For -->
+                <div class="reveal">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6">Designed for distributors who want clarity</h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-center bg-white p-4 rounded-lg shadow-sm">
+                            <svg class="w-6 h-6 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="text-slate-700 font-medium">Pharma distributors</span>
+                        </li>
+                        <li class="flex items-center bg-white p-4 rounded-lg shadow-sm">
+                            <svg class="w-6 h-6 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="text-slate-700 font-medium">FMCG distributors</span>
+                        </li>
+                        <li class="flex items-center bg-white p-4 rounded-lg shadow-sm">
+                            <svg class="w-6 h-6 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span class="text-slate-700 font-medium">Stockists & Multi-brand wholesalers</span>
+                        </li>
+                    </ul>
+                    <p class="mt-6 text-sm text-slate-500 italic border-l-4 border-blue-500 pl-4">
+                        Ideal for teams who need faster decisions based on live data, not month-end summaries.
+                    </p>
+                </div>
 
-                        <div class="flex gap-4">
-                            <div class="flex-shrink-0 mt-1">
-                                <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
-                                    <i data-lucide="indian-rupee" class="w-5 h-5"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <h4 class="text-xl font-bold text-brand-navy">Improve Cashflow</h4>
-                                <p class="text-gray-600 mt-2">Automated prompts recover overdue invoices faster. Recoveries often cover the entire pilot and setup cost in week 1.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex gap-4">
-                            <div class="flex-shrink-0 mt-1">
-                                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
-                                    <i data-lucide="package-check" class="w-5 h-5"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <h4 class="text-xl font-bold text-brand-navy">Reduce Stockouts</h4>
-                                <p class="text-gray-600 mt-2">Intelligent reorder suggestions lower lost-sales risk and reduce urgent freight costs.</p>
-                            </div>
-                        </div>
+                <!-- Why Vertora Works -->
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-blue-600 reveal">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">Why Vertora Works: Action, not dashboards</h2>
+                    <div class="prose prose-slate">
+                        <p class="text-slate-600 mb-4">
+                            Unlike dashboards that require manual viewing (and remembering passwords), Vertora <span class="font-bold text-slate-900">pushes insights directly to you</span>.
+                        </p>
+                        <p class="text-slate-600 mb-6">
+                            No logging in, no checking, no setup. Just timely alerts and weekly actions on WhatsApp.
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-2 text-sm font-semibold text-blue-600">
+                        <span>🚀 High Adoption</span>
+                        <span>•</span>
+                        <span>⚡ Zero Friction</span>
                     </div>
                 </div>
 
-                <!-- Case Study Card -->
-                <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
-                    <div class="bg-brand-navy px-8 py-6">
-                        <h3 class="text-white font-bold text-xl">Case Study: Rana Pharma</h3>
-                        <p class="text-blue-200 text-sm mt-1">Challenge: Monthly expiry losses & cash stress</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Note -->
+    <section class="py-16 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <h2 class="text-2xl font-bold text-slate-900 mb-10">Secure, simple, and measurable</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="flex flex-col items-center">
+                    <div class="p-3 bg-slate-100 rounded-full mb-3 text-slate-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                     </div>
-                    <div class="p-8">
-                        <div class="grid grid-cols-2 gap-8 mb-8">
-                            <div class="text-center p-4 bg-green-50 rounded-xl border border-green-100">
-                                <div class="text-3xl font-bold text-brand-teal mb-1">₹60k</div>
-                                <div class="text-sm text-gray-600 font-medium">Recovered Receivables</div>
-                            </div>
-                            <div class="text-center p-4 bg-green-50 rounded-xl border border-green-100">
-                                <div class="text-3xl font-bold text-brand-teal mb-1">60%</div>
-                                <div class="text-sm text-gray-600 font-medium">Expiry Stock Cleared</div>
-                            </div>
-                        </div>
-                        
-                        <div class="space-y-4">
-                            <div class="flex items-start gap-3">
-                                <i data-lucide="check" class="w-5 h-5 text-brand-teal mt-0.5"></i>
-                                <p class="text-sm text-gray-600"><span class="font-bold text-gray-800">Action:</span> System flagged expiring batch PARA500 (Value ₹72k).</p>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <i data-lucide="check" class="w-5 h-5 text-brand-teal mt-0.5"></i>
-                                <p class="text-sm text-gray-600"><span class="font-bold text-gray-800">Execution:</span> Immediate WhatsApp alert + 10% retailer promo.</p>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <i data-lucide="check" class="w-5 h-5 text-brand-teal mt-0.5"></i>
-                                <p class="text-sm text-gray-600"><span class="font-bold text-gray-800">Result:</span> Client moved to monthly retainer after 2 weeks.</p>
-                            </div>
-                        </div>
+                    <span class="font-medium text-slate-700">No ERP Change</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="p-3 bg-slate-100 rounded-full mb-3 text-slate-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     </div>
+                    <span class="font-medium text-slate-700">Uses existing exports</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="p-3 bg-slate-100 rounded-full mb-3 text-slate-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    </div>
+                    <span class="font-medium text-slate-700">Private & Encrypted</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="p-3 bg-slate-100 rounded-full mb-3 text-slate-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    </div>
+                    <span class="font-medium text-slate-700">Proven ROI</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Pricing Section -->
-    <section id="pricing" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">Simple, Transparent Pricing</h2>
-                <p class="text-gray-600">Choose the plan that fits your distribution scale.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <!-- Pilot -->
-                <div class="border border-gray-200 rounded-2xl p-6 hover:shadow-lg transition-shadow bg-white">
-                    <h3 class="text-lg font-bold text-gray-500 mb-2">Pilot (30 Days)</h3>
-                    <div class="mb-4">
-                        <span class="text-3xl font-bold text-brand-navy">₹1,000</span>
-                        <span class="text-gray-500 text-sm">/refundable</span>
-                    </div>
-                    <p class="text-sm text-gray-600 mb-6 border-b pb-4">Low-risk trial to prove ROI.</p>
-                    <ul class="space-y-3 mb-8">
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> 1-page Pilot PDF</li>
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> 1 WhatsApp Alert</li>
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> 20-min Demo</li>
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> ROI Estimate</li>
-                    </ul>
-                    <a href="#contact" class="block w-full py-2.5 px-4 bg-gray-100 text-brand-navy font-bold text-center rounded-lg hover:bg-gray-200 transition-colors">Start Pilot</a>
-                </div>
-
-                <!-- Basic -->
-                <div class="border border-gray-200 rounded-2xl p-6 hover:shadow-lg transition-shadow bg-white">
-                    <h3 class="text-lg font-bold text-brand-navy mb-2">Basic</h3>
-                    <div class="mb-4">
-                        <span class="text-3xl font-bold text-brand-navy">₹12,000</span>
-                        <span class="text-gray-500 text-sm">/month</span>
-                    </div>
-                    <p class="text-sm text-gray-600 mb-6 border-b pb-4">Essential weekly reporting.</p>
-                    <ul class="space-y-3 mb-8">
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> Weekly 1-page PDF</li>
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> Daily Critical Alerts</li>
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> Monthly Receivables Rpt</li>
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> Email Support (48h)</li>
-                    </ul>
-                    <a href="#contact" class="block w-full py-2.5 px-4 bg-brand-navy text-white font-bold text-center rounded-lg hover:bg-opacity-90 transition-colors">Choose Basic</a>
-                </div>
-
-                <!-- Growth (Best Value) -->
-                <div class="border-2 border-brand-teal rounded-2xl p-6 hover:shadow-xl transition-shadow bg-white relative transform md:-translate-y-4">
-                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-brand-teal text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
-                        Recommended
-                    </div>
-                    <h3 class="text-lg font-bold text-brand-navy mb-2">Growth</h3>
-                    <div class="mb-4">
-                        <span class="text-3xl font-bold text-brand-navy">₹22,000</span>
-                        <span class="text-gray-500 text-sm">/month</span>
-                    </div>
-                    <p class="text-sm text-gray-600 mb-6 border-b pb-4">Full automation & dashboard.</p>
-                    <ul class="space-y-3 mb-8">
-                        <li class="flex items-center text-sm text-brand-navy font-medium gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-brand-teal"></i> Everything in Basic</li>
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> Weekly Reorder CSV</li>
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> Hosted Dashboard</li>
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> Payment Reminder Templates</li>
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> Monthly Review Call</li>
-                    </ul>
-                    <a href="#contact" class="block w-full py-2.5 px-4 bg-brand-teal text-white font-bold text-center rounded-lg hover:bg-green-600 transition-colors shadow-md">Choose Growth</a>
-                </div>
-
-                <!-- Premium -->
-                <div class="border border-gray-200 rounded-2xl p-6 hover:shadow-lg transition-shadow bg-white">
-                    <h3 class="text-lg font-bold text-brand-navy mb-2">Premium</h3>
-                    <div class="mb-4">
-                        <span class="text-3xl font-bold text-brand-navy">₹40,000</span>
-                        <span class="text-gray-500 text-sm">/month</span>
-                    </div>
-                    <p class="text-sm text-gray-600 mb-6 border-b pb-4">Advanced forecasting & coaching.</p>
-                    <ul class="space-y-3 mb-8">
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> Everything in Growth</li>
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> 7-30 Day Forecasting</li>
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> Margin Leakage Detection</li>
-                        <li class="flex items-center text-sm text-gray-600 gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-teal"></i> Quarterly On-site Coaching</li>
-                    </ul>
-                    <a href="#contact" class="block w-full py-2.5 px-4 bg-brand-navy text-white font-bold text-center rounded-lg hover:bg-opacity-90 transition-colors">Choose Premium</a>
-                </div>
-            </div>
-            
-            <p class="text-center text-gray-500 text-sm mt-8">One-time setup fees apply for custom integrations. ROI usually covers cost in month 1.</p>
+    <!-- Pricing Note -->
+    <section class="py-12 bg-blue-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <h3 class="text-xl font-bold text-slate-900 mb-3">Why pricing is not shown here</h3>
+            <p class="text-slate-600 mb-0">
+                Every distributor’s volume, SKU width, and ageing complexity is different. 
+                Pricing and deliverables are clearly shown in the <span class="font-semibold text-blue-700">catalog</span> after a short form.
+            </p>
         </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="py-20 bg-gray-50 border-t border-gray-200">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-brand-navy text-center mb-12">Frequently Asked Questions</h2>
+    <!-- CTA Section -->
+    <section class="py-20 bg-slate-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900 to-blue-900 opacity-50"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Get the full catalog</h2>
+            <p class="text-xl text-slate-300 mb-10">Includes features, onboarding flow, pilot details, and pricing.</p>
             
-            <div class="space-y-6">
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                    <h3 class="text-lg font-bold text-brand-navy mb-2">How long does it take to onboard?</h3>
-                    <p class="text-gray-600">The Pilot is delivered in 7-14 days. Full automation takes 2-6 weeks depending on data quality.</p>
-                </div>
-                
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                    <h3 class="text-lg font-bold text-brand-navy mb-2">What if our data is messy?</h3>
-                    <p class="text-gray-600">Mapping and fuzzy SKU matching are part of the setup. We run a dry run and fix mismatches before you see the reports.</p>
-                </div>
-                
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                    <h3 class="text-lg font-bold text-brand-navy mb-2">Do you need direct access to our ERP?</h3>
-                    <p class="text-gray-600">No. We work with weekly exports or SFTP. We only request read-only access if absolutely needed and you prefer it.</p>
-                </div>
-
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                    <h3 class="text-lg font-bold text-brand-navy mb-2">How is AI/OpenAI used?</h3>
-                    <p class="text-gray-600">Only to generate human-readable narratives from computed KPIs. Raw invoice data is sanitized and only aggregated information is sent to models.</p>
-                </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://forms.gle/VFsrpPcGqo5UtVXcA" target="_blank" class="px-8 py-4 rounded-xl bg-white text-slate-900 font-bold text-lg hover:bg-slate-100 transition shadow-lg transform hover:-translate-y-1 flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Download Catalog
+                </a>
+                <a href="https://wa.me/916203368475" target="_blank" class="px-8 py-4 rounded-xl border-2 border-slate-600 text-white font-semibold hover:bg-slate-800 hover:border-slate-500 transition flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.3-5.266c0-5.42 4.409-9.83 9.824-9.83 2.613 0 5.072 1.017 6.913 2.861 1.845 1.849 2.864 4.301 2.864 6.938 0 5.419-4.411 9.83-9.828 9.83M12.054 2.55c-5.252 0-9.526 4.275-9.526 9.529 0 1.679.437 3.26 1.205 4.636L2.55 21.45l4.81-1.26c1.328.723 2.836 1.104 4.385 1.104 5.251 0 9.525-4.276 9.525-9.531 0-5.253-4.274-9.529-9.525-9.529z"/></svg>
+                    Message on WhatsApp
+                </a>
             </div>
-        </div>
-    </section>
-
-    <!-- Final CTA / Contact Section -->
-    <section id="contact" class="py-20 bg-brand-navy relative overflow-hidden">
-        <div class="absolute inset-0 bg-brand-navy">
-             <div class="absolute top-0 right-0 w-96 h-96 bg-brand-teal opacity-5 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
-        </div>
-
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Ready for a 30-day pilot?</h2>
-            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">Send your last 2-3 months of invoices & stock list to our secure Google Drive, or call us to schedule a kickoff.</p>
-            
-            <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
-                <div class="bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 hover:border-brand-teal/50 transition-colors">
-                    <div class="w-12 h-12 bg-brand-teal rounded-full flex items-center justify-center mx-auto mb-4 text-white">
-                        <i data-lucide="phone" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-white font-bold text-xl mb-2">Call & WhatsApp</h3>
-                    <p class="text-gray-300 mb-1">+91 6203368475</p>
-                    <p class="text-gray-300">+91 6205631276</p>
-                </div>
-
-                <div class="bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 hover:border-brand-teal/50 transition-colors">
-                    <div class="w-12 h-12 bg-brand-teal rounded-full flex items-center justify-center mx-auto mb-4 text-white">
-                        <i data-lucide="mail" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-white font-bold text-xl mb-2">Email Us</h3>
-                    <p class="text-gray-300 mb-1">info@vertora.in</p>
-                    <p class="text-gray-300">support@vertora.in</p>
-                </div>
-            </div>
+            <p class="mt-4 text-sm text-slate-400">Opens form → submit → auto-download</p>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-brand-dark text-gray-400 py-12 border-t border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center gap-2">
-                <div class="w-8 h-8 bg-brand-teal rounded flex items-center justify-center text-white font-bold">V</div>
-                <span class="text-white font-bold text-xl tracking-tight">VERTORA</span>
+    <footer class="bg-white py-12 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="text-xl font-bold text-slate-900">Vertora<span class="text-blue-600">.</span></span>
+                <p class="text-sm text-slate-500 mt-1">Analytics & Alerts for Distributors</p>
             </div>
-            
-            <div class="text-sm">
-                &copy; 2025 Vertora.in. All rights reserved.
-            </div>
-            
-            <div class="flex gap-6">
-                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
-                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+            <div class="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-8 text-slate-600 text-sm">
+                <a href="https://wa.me/916203368475" class="hover:text-blue-600 transition flex items-center">
+                    📞 WhatsApp: +91 6203368475
+                </a>
+                <a href="mailto:info@vertora.in" class="hover:text-blue-600 transition">
+                    📩 Email: info@vertora.in
+                </a>
             </div>
         </div>
     </footer>
 
     <!-- Scripts -->
     <script>
-        // Initialize Icons
-        lucide.createIcons();
-
         // Mobile Menu Toggle
         const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
@@ -542,14 +428,41 @@
             menu.classList.toggle('hidden');
         });
 
-        // Sticky Navbar Effect
-        const navbar = document.getElementById('navbar');
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar blur effect refinement on scroll
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 10) {
-                navbar.classList.add('shadow-md');
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-sm');
             } else {
-                navbar.classList.remove('shadow-md');
+                navbar.classList.remove('shadow-sm');
             }
+        });
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
         });
     </script>
 </body>
